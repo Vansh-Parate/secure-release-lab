@@ -1,0 +1,21 @@
+
+kind: ZarfPackageConfig
+
+metadata:
+  name: secure-release-lab
+  version: "1.0.0"
+  description: "Secure container release and deployment lab"
+
+components:
+  - name: secure-release-app
+    description: "Deploy the secured application container"
+    required: true
+
+    images:
+      - ghcr.io/vansh-parate/secure-release-lab:latest
+
+    manifests:
+      - name: application
+        namespace: secure-release
+        files:
+          - k8s/app.yaml

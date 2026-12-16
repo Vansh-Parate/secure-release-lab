@@ -1,0 +1,34 @@
+kind: ZarfPackageConfig
+metadata:
+  name: secure-release-lab
+  description: Secure container release and deployment lab
+  version: 1.0.0
+  architecture: amd64
+  aggregateChecksum: 97b0f8862c799980e6235683a7495a52694a84b66f7f660846c0ccd73065aa1e
+  allowNamespaceOverride: true
+build:
+  architecture: amd64
+  timestamp: Wed, 16 Dec 2026 15:12:09 +0530
+  version: v1.1.1
+  migrations:
+  - scripts-to-actions
+  - pluralize-set-variable
+  signed: true
+  versionRequirements:
+  - version: v0.71.0
+    reason: This package contains a bundle format signature which requires Zarf v0.71.0 or later
+  provenanceFiles:
+  - checksums.txt
+  - zarf.bundle.sig
+components:
+- name: secure-release-app
+  description: Deploy the secured application container
+  required: true
+  manifests:
+  - name: application
+    namespace: secure-release
+    files:
+    - k8s/app.yaml
+    template: false
+  images:
+  - ghcr.io/vansh-parate/secure-release-lab:latest
