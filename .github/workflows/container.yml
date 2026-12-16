@@ -43,6 +43,8 @@ jobs:
           context: .
           push: true
           tags: ${{ steps.image.outputs.name }}:latest
+          provenance: mode=max
+          sbom: true
 
       - name: Sign image
         env:
