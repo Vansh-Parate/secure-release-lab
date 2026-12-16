@@ -7,4 +7,13 @@ WORKDIR /app
 
 COPY dist/release.txt ./release.txt
 
-CMD ["cat", "/app/release.txt"]
+RUN printf '%s\n' \
+    '<!doctype html>' \
+    '<html><body><h1>Secure Release Lab</h1><pre>' \
+    > index.html \
+    && cat release.txt >> index.html \
+    && printf '%s\n' '</pre></body></html>' >> index.html
+
+EXPOSE 8080
+
+CMD ["busybox", "httpd", "-f", "-p", "8080", "-h", "/app"]
